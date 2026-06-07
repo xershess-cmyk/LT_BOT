@@ -1,0 +1,12 @@
+{
+  "name": "lasttime-ticket-bot-v2",
+  "version": "2.0.0",
+  "description": "Last-Time Studio Ticket Bot v2",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.15.3"
+  }
+}
