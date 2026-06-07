@@ -15,7 +15,7 @@ const client = new Client({
 });
 
 // ==========================================
-// ประเภท Ticket (แก้ได้ตรงนี้เลย)
+// ประเภท Ticket (แก้ไขเพื่อความปลอดภัยในการ Build)
 // ==========================================
 const TICKET_TYPES = [
   {
@@ -24,7 +24,7 @@ const TICKET_TYPES = [
     description: 'มีคำถามหรืออยากรู้ข้อมูลเพิ่มเติม',
     emoji: '❓',
     color: 0x7c3aed,
-    channelPrefix: '❓│question',
+    channelPrefix: 'ticket-question',
   },
   {
     value: 'problem',
@@ -32,7 +32,7 @@ const TICKET_TYPES = [
     description: 'พบบั๊ก ข้อผิดพลาด หรือปัญหาในเซิร์ฟเวอร์',
     emoji: '🔧',
     color: 0xe3001b,
-    channelPrefix: '🔧│problem',
+    channelPrefix: 'ticket-problem',
   },
   {
     value: 'file',
@@ -40,7 +40,7 @@ const TICKET_TYPES = [
     description: 'ส่งไฟล์งานให้แอดมินหรือทีมงาน',
     emoji: '📁',
     color: 0x059669,
-    channelPrefix: '📁│file',
+    channelPrefix: 'ticket-file',
   },
   {
     value: 'appeal',
@@ -48,7 +48,7 @@ const TICKET_TYPES = [
     description: 'อุทธรณ์แบน หรือร้องเรียนเรื่องต่างๆ',
     emoji: '⚖️',
     color: 0xf59e0b,
-    channelPrefix: '⚖️│appeal',
+    channelPrefix: 'ticket-appeal',
   },
   {
     value: 'other',
@@ -56,7 +56,7 @@ const TICKET_TYPES = [
     description: 'เรื่องที่ไม่อยู่ในหมวดหมู่ข้างต้น',
     emoji: '💬',
     color: 0x6b7280,
-    channelPrefix: '💬│other',
+    channelPrefix: 'ticket-other',
   },
 ];
 
@@ -192,8 +192,9 @@ client.on('interactionCreate', async (interaction) => {
     const ticketTitle = interaction.fields.getTextInputValue('ticket_title');
     const ticketDesc  = interaction.fields.getTextInputValue('ticket_desc');
 
-    // สร้าง channel
+    // ล้างชื่อผู้ใช้ให้เป็นมิตรกับชื่อห้องดิสคอร์ด (พิมพ์เล็ก ไม่มีอักขระพิเศษ)
     const safeName = user.username.toLowerCase().replace(/[^a-z0-9]/g, '-');
+    
     const ticketChannel = await guild.channels.create({
       name: `${ticketType.channelPrefix}-${safeName}`,
       type: ChannelType.GuildText,
